@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>PlayStation Playtime</title>
+    <script src="/theme-init.js"></script>
+    <link rel="stylesheet" href="/styles.css">
+    <script type="module" src="/app.js"></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skipToContent">Skip to content</a>
+
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="PlayStation Playtime home" data-i18n-aria="brandHome">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none">
+            <path d="M16 4.5 26.6 10.6v10.8L16 27.5 5.4 21.4V10.6L16 4.5Z" stroke="currentColor" stroke-width="1.7" />
+            <path d="M16 10v12m-5.3-9 10.6 6m0-6-10.6 6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">PlayStation <span>Playtime</span></span>
+      </a>
+
+      <div class="topbar-right">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch to dark mode" aria-pressed="false">
+          <svg id="theme-icon-moon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+            <path d="M16.7 12.1A7.1 7.1 0 0 1 7.9 3.3a7.2 7.2 0 1 0 8.8 8.8Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+          <svg id="theme-icon-sun" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false" hidden>
+            <circle cx="10" cy="10" r="3.2" stroke="currentColor" stroke-width="1.5" />
+            <path d="M10 1.8v2.1m0 12.2v2.1M1.8 10h2.1m12.2 0h2.1m-14-5.8 1.5 1.5m8.6 8.6 1.5 1.5m0-11.6-1.5 1.5m-8.6 8.6-1.5 1.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+          <span id="theme-label">Dark mode</span>
+        </button>
+        <div class="language-control">
+          <label for="language-select" class="language-label" data-i18n="language">Language</label>
+          <select id="language-select" name="language" autocomplete="off">
+            <option value="en" lang="en-US" selected>English</option>
+            <option value="tr" lang="tr-TR">Türkçe</option>
+            <option value="de" lang="de-DE">Deutsch</option>
+            <option value="fr" lang="fr-FR">Français</option>
+            <option value="ja" lang="ja-JP">日本語</option>
+            <option value="es" lang="es-ES">Español</option>
+            <option value="zh" lang="zh-CN">简体中文</option>
+            <option value="pt" lang="pt-BR">Português (Brasil)</option>
+            <option value="it" lang="it-IT">Italiano</option>
+            <option value="ko" lang="ko-KR">한국어</option>
+          </select>
+        </div>
+        <p id="connection-indicator" class="connection-indicator" data-connected="false">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="connection-label">Not connected</span>
+        </p>
+        <button id="header-exit" class="button button-quiet button-small" type="button" hidden data-i18n="exitApp">Exit app</button>
+      </div>
+    </header>
+
+    <main id="main" class="page-shell">
+      <div id="live-status" class="live-status" role="status" aria-live="polite" hidden></div>
+
+      <section id="welcome" class="welcome" aria-labelledby="welcome-title">
+        <div class="welcome-copy">
+          <h1 id="welcome-title"><span data-i18n="welcomeTitleFirst">Your time,</span><br><span data-i18n="welcomeTitleSecond">game by game.</span></h1>
+          <p class="welcome-lead" data-i18n="welcomeLead">A clear view of the games you play, how long you have spent with them, and when you last played.</p>
+
+          <ol class="setup-steps" aria-label="Connect your PlayStation account" data-i18n-aria="connectStepsLabel">
+            <li>
+              <span class="step-number" aria-hidden="true">1</span>
+              <div>
+                <h2 data-i18n="signInTitle">Sign in with Sony</h2>
+                <p data-i18n="signInCopy">Use your usual browser session. Your PlayStation password and one-time code stay on Sony's site.</p>
+                <a class="text-link" href="https://www.playstation.com/" target="_blank" rel="noopener noreferrer"><span data-i18n="signInLink">Open PlayStation sign-in</span> <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5h7.5V11M12.2 3.8 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+              </div>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">2</span>
+              <div>
+                <h2 data-i18n="tokenTitle">Copy your session token</h2>
+                <p data-i18n="tokenCopy">In the same browser session, open Sony's NPSSO page and copy the 64-character value it returns.</p>
+                <a class="text-link" href="https://ca.account.sony.com/api/v1/ssocookie" target="_blank" rel="noopener noreferrer"><span data-i18n="tokenLink">Open Sony's NPSSO page</span> <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5 3.5h7.5V11M12.2 3.8 4 12" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg></a>
+              </div>
+            </li>
+            <li>
+              <span class="step-number" aria-hidden="true">3</span>
+              <div>
+                <h2 data-i18n="loadHistoryTitle">Load your play history</h2>
+                <p data-i18n="loadHistoryCopy">Paste that token below. It goes to this app on your computer, is exchanged with Sony over HTTPS, and is cleared from the field.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="connect-panel">
+          <div class="connect-panel-heading">
+            <span class="panel-mark" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none">
+                <path d="M4 12.5 9.3 18 20 6.5" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <h2 data-i18n="connectAccount">Connect your account</h2>
+          </div>
+          <p class="panel-intro" data-i18n="connectIntro">PlayStation Playtime does not ask for your email, password, or one-time code.</p>
+
+          <noscript>
+            <p class="noscript-note" data-i18n="noScript">JavaScript must be enabled to connect securely to the local app.</p>
+          </noscript>
+
+          <form id="connect-form" method="post" action="/api/connect" autocomplete="off">
+            <label for="npsso" data-i18n="npssoLabel">NPSSO session token</label>
+            <input
+              id="npsso"
+              name="npsso"
+              type="password"
+              inputmode="text"
+              autocomplete="off"
+              autocapitalize="none"
+              spellcheck="false"
+              title="Enter the 64-character NPSSO value returned by Sony's page."
+              data-i18n-title="npssoTitle"
+              minlength="64"
+              maxlength="64"
+              pattern="[A-Za-z0-9_\-]{64}"
+              aria-describedby="npsso-help"
+              required
+            >
+            <p id="npsso-help" class="field-help" data-i18n="npssoHelp">64 characters. Pasting is enabled; the field clears as soon as you connect.</p>
+            <button id="connect-button" class="button button-primary button-wide" type="submit" disabled>
+              <span data-i18n="connectButton">Connect and load playtime</span>
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M4 10h11m-4-4 4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </form>
+
+          <div class="privacy-note">
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true" focusable="false">
+              <path d="M12 3.5 19 6v5.1c0 4.4-2.6 7.5-7 9.4-4.4-1.9-7-5-7-9.4V6l7-2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
+              <path d="M9.2 12.1 11 14l3.9-4.1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <p><strong data-i18n="privacyWarning">NPSSO is a password-equivalent.</strong> <span data-i18n="privacyDetails">This page sends it to the app over 127.0.0.1; the app exchanges it with Sony over HTTPS. The token and PSN session credentials are never saved to files or browser storage. Session tokens stay in Node memory until Disconnect or Exit. Only the theme preference is saved in this browser.</span></p>
+          </div>
+          <button id="welcome-exit" class="button button-quiet exit-link" type="button" data-i18n="exitApp">Exit app</button>
+        </div>
+      </section>
+
+      <section id="dashboard" class="dashboard" aria-labelledby="library-title" hidden>
+        <div class="dashboard-heading">
+          <div>
+            <h1 id="library-title" data-i18n="libraryTitle">Your play history</h1>
+            <p class="account-line"><span data-i18n="connectedAs">Connected as</span> <strong id="online-id">PlayStation account</strong></p>
+          </div>
+          <div class="dashboard-actions" aria-label="Account actions" data-i18n-aria="accountActions">
+            <button id="refresh-button" class="button button-secondary" type="button" disabled>
+              <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
+                <path d="M16 8a6.2 6.2 0 0 0-10.9-2L3.7 8M3.7 8V4.8M3.7 8h3.2M4 12a6.2 6.2 0 0 0 10.9 2l1.4-2M16.3 12v3.2m0-3.2h-3.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span data-i18n="refreshGames">Refresh games</span>
+            </button>
+            <button id="disconnect-button" class="button button-quiet" type="button" disabled data-i18n="disconnect">Disconnect</button>
+            <button id="exit-button" class="button button-dark" type="button" disabled data-i18n="disconnectExit">Disconnect and exit</button>
+          </div>
+        </div>
+
+        <p class="accuracy-note" data-i18n="accuracyNote">Times are reported by Sony. PlayStation privacy settings, platform history, and Sony-side tracking can leave entries missing or inaccurate.</p>
+
+        <dl class="summary-strip" aria-label="Play history summary" data-i18n-aria="summaryLabel">
+          <div class="summary-item summary-primary">
+            <dt data-i18n="totalPlaytime">Total playtime</dt>
+            <dd id="total-playtime">—</dd>
+          </div>
+          <div class="summary-item">
+            <dt data-i18n="gamesPlayed">Games played</dt>
+            <dd id="game-count">—</dd>
+          </div>
+          <div class="summary-item">
+            <dt data-i18n="latestActivity">Latest activity</dt>
+            <dd id="latest-activity">—</dd>
+          </div>
+          <div class="summary-updated">
+              <dt data-i18n="lastRefreshed">Last refreshed</dt>
+              <dd><time id="last-refreshed">Not yet</time></dd>
+          </div>
+        </dl>
+
+        <div class="library-overview">
+          <section class="most-played" aria-labelledby="most-played-title">
+            <div class="section-heading">
+              <div>
+                <h2 id="most-played-title" data-i18n="mostPlayed">Most played</h2>
+                <p data-i18n="topFive">Top five by Sony-reported time</p>
+              </div>
+            </div>
+            <ol id="top-games" class="top-games"></ol>
+            <p id="top-games-empty" class="empty-copy" hidden data-i18n="topGamesEmpty">Playtime will appear here after Sony returns your game history.</p>
+          </section>
+
+          <section class="library-tools" aria-labelledby="game-library-title">
+            <div class="section-heading">
+              <div>
+                <h2 id="game-library-title" data-i18n="gameLibrary">Game library</h2>
+                <p data-i18n="libraryIntro">Find a game or narrow the list by platform.</p>
+              </div>
+            </div>
+            <search class="filters" aria-label="Filter game library" data-i18n-aria="filterLibrary">
+              <div class="filter-field filter-search">
+                <label for="game-search" data-i18n="searchGames">Search games</label>
+                <input id="game-search" type="search" name="q" autocomplete="off" placeholder="Search by title" data-i18n-placeholder="searchPlaceholder" disabled>
+              </div>
+              <div class="filter-field filter-platform">
+                <label for="platform-filter" data-i18n="platform">Platform</label>
+                <select id="platform-filter" name="platform" disabled>
+                  <option value="all" data-i18n="allPlatforms">All platforms</option>
+                  <option value="PS5">PS5</option>
+                  <option value="PS4">PS4</option>
+                  <option value="PC">PC</option>
+                  <option value="Unknown" data-i18n="unknown">Unknown</option>
+                </select>
+              </div>
+            </search>
+            <p class="results-label" id="results-count" data-i18n="resultsNotLoaded">No library loaded yet.</p>
+            <p id="trophy-load-note" class="trophy-load-note" hidden>
+              <span id="trophy-load-message"></span>
+              <button id="trophy-retry-button" class="inline-action" type="button" data-i18n="retryTrophyTotals">Retry trophy totals</button>
+            </p>
+          </section>
+        </div>
+
+        <div class="table-region" role="region" aria-labelledby="game-table-caption" tabindex="0">
+          <table id="game-table" class="game-table">
+            <caption id="game-table-caption" data-i18n="tableCaption">Games and Sony-reported playtime</caption>
+            <thead>
+              <tr>
+                <th class="cover-column" scope="col"><span class="sr-only" data-i18n="coverArt">Cover art</span></th>
+                <th scope="col" data-sort-key="title">
+                  <button type="button" data-sort="title" commandfor="game-table" command="--sort">
+                    <span class="sort-label" data-i18n="gameTitle">Game title</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4.5 6 3.5 3.5L11.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                </th>
+                <th scope="col" data-sort-key="platform">
+                  <button type="button" data-sort="platform" commandfor="game-table" command="--sort">
+                    <span class="sort-label" data-i18n="platform">Platform</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4.5 6 3.5 3.5L11.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                </th>
+                <th scope="col" data-sort-key="durationSeconds" aria-sort="descending">
+                  <button type="button" data-sort="durationSeconds" commandfor="game-table" command="--sort">
+                    <span class="sort-label" data-i18n="totalPlaytime">Playtime</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4.5 6 3.5 3.5L11.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                </th>
+                <th scope="col" class="trophy-column" data-i18n="trophies">Trophies</th>
+                <th scope="col" data-sort-key="firstPlayedAt">
+                  <button type="button" data-sort="firstPlayedAt" commandfor="game-table" command="--sort">
+                    <span class="sort-label" data-i18n="firstPlayed">First played</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4.5 6 3.5 3.5L11.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                </th>
+                <th scope="col" data-sort-key="lastPlayedAt">
+                  <button type="button" data-sort="lastPlayedAt" commandfor="game-table" command="--sort">
+                    <span class="sort-label" data-i18n="lastPlayed">Last played</span>
+                    <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="m4.5 6 3.5 3.5L11.5 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" /></svg>
+                  </button>
+                </th>
+              </tr>
+            </thead>
+            <tbody id="games-body"></tbody>
+          </table>
+          <p id="no-results" class="table-empty" hidden data-i18n="noResults">No games match those filters.</p>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="trophy-dialog" class="trophy-dialog" aria-labelledby="trophy-dialog-title">
+      <div class="trophy-dialog-shell">
+        <header class="trophy-dialog-header">
+          <div class="trophy-dialog-game">
+            <div id="trophy-dialog-cover" class="trophy-dialog-cover"></div>
+            <div class="trophy-dialog-heading">
+              <h2 id="trophy-dialog-title" tabindex="-1"></h2>
+              <p id="trophy-dialog-platform" class="trophy-dialog-platform"></p>
+            </div>
+          </div>
+          <button id="trophy-dialog-close" class="trophy-close" type="button" aria-label="Close trophy details" data-i18n-aria="closeTrophyDetails">
+            <svg viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false"><path d="m5 5 10 10M15 5 5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" /></svg>
+            <span class="sr-only" data-i18n="close">Close</span>
+          </button>
+        </header>
+
+        <div class="trophy-dialog-content">
+          <div id="trophy-detail-status" class="trophy-detail-status" role="status" aria-live="polite" hidden></div>
+          <button id="trophy-detail-retry" class="button button-secondary trophy-detail-retry" type="button" data-i18n="retry" hidden>Retry</button>
+
+          <section id="trophy-completion" class="trophy-completion" aria-label="Trophy completion" data-i18n-aria="trophyCompletion" hidden>
+            <div class="trophy-completion-copy">
+              <span data-i18n="trophyProgress">Trophy progress</span>
+              <strong id="trophy-completion-count"></strong>
+            </div>
+            <progress id="trophy-completion-progress" class="trophy-progress" max="100" value="0"></progress>
+          </section>
+
+          <div id="trophy-controls" class="trophy-controls" hidden>
+            <fieldset class="trophy-filters">
+              <legend data-i18n="trophyFilters">Filter trophies</legend>
+              <div class="trophy-filter-buttons" role="group" aria-label="Trophy filters" data-i18n-aria="trophyFilters">
+                <button type="button" class="trophy-filter is-selected" data-trophy-filter="all" aria-pressed="true" data-i18n="allTrophies">All</button>
+                <button type="button" class="trophy-filter" data-trophy-filter="earned" aria-pressed="false" data-i18n="earnedTrophiesLabel">Earned</button>
+                <button type="button" class="trophy-filter" data-trophy-filter="locked" aria-pressed="false" data-i18n="lockedTrophiesLabel">Locked</button>
+              </div>
+            </fieldset>
+            <button id="trophy-spoiler-toggle" class="trophy-spoiler-toggle" type="button" aria-pressed="false" data-i18n="revealHiddenTrophies">Reveal hidden trophies</button>
+          </div>
+
+          <div id="trophy-groups" class="trophy-groups"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <footer class="page-footer">
+      <span data-i18n="footerNote">Unofficial personal dashboard · Not affiliated with Sony Interactive Entertainment</span>
+    </footer>
+  </body>
+</html>

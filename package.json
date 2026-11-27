@@ -1,0 +1,16 @@
+{
+  "name": "playstation-playtime",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test",
+    "start": "node src/server.mjs"
+  },
+  "dependencies": {
+    "psn-api": "^2.18.1"
+  }
+}

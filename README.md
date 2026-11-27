@@ -8,8 +8,6 @@
 
 plaTime (PlayStation Playtime) brings Sony-reported game time and trophy progress into one clear, searchable list. Find a game, compare your hours, check its trophy progress, and explore earned or locked trophies with their artwork when available.
 
-If plaTime makes your library easier to explore, consider giving this repository a ⭐.
-
 ## Features
 
 - See the PlayStation games and playtime returned for your account.
@@ -23,7 +21,11 @@ If plaTime makes your library easier to explore, consider giving this repository
 
 ## Screenshots
 
-Screenshots are not included yet. Add screenshots here after cropping or masking player IDs, session-token fields, and private game-history details.
+<img width="1325" height="487" alt="image" src="https://github.com/user-attachments/assets/0dcb173b-beb6-4c04-89cb-4f4c24f2cbb9" />
+<img width="1325" height="487" alt="image" src="https://github.com/user-attachments/assets/97aae5d5-f91d-486a-9b90-641b658f2ff1" />
+<img width="1325" height="487" alt="image" src="https://github.com/user-attachments/assets/cbcb050e-4056-4cd8-9cfd-9e29547dab60" />
+<img width="1325" height="487" alt="image" src="https://github.com/user-attachments/assets/3174496d-d54b-4e53-bac8-1b71a1817681" />
+
 
 ## Requirements
 

@@ -7,6 +7,7 @@ const sonyOrigins = new Set([authOrigin, 'https://m.np.playstation.com']);
 const authorizePath = '/api/authz/v3/oauth/authorize';
 const authorizationCallback = 'com.scee.psxandroid.scecompcall://redirect/?';
 const redirectStatuses = new Set([301, 302, 303, 307, 308]);
+const trophyRequestTimeout = 10_000;
 
 export function createSonyFetch(fetch) {
   return async (input, options) => {
@@ -15,7 +16,14 @@ export function createSonyFetch(fetch) {
       throw new Error('PlayStation request destination rejected');
     }
 
-    const response = await fetch(url, { ...options, redirect: 'manual' });
+    const request = { ...options, redirect: 'manual' };
+    if (url.pathname.startsWith('/api/trophy/')) {
+      const deadline = AbortSignal.timeout(trophyRequestTimeout);
+      request.signal = request.signal && typeof AbortSignal.any === 'function'
+        ? AbortSignal.any([request.signal, deadline])
+        : request.signal ?? deadline;
+    }
+    const response = await fetch(url, request);
     if (response.ok && !response.redirected) return response;
 
     // The SDK reads this native-app callback to get the OAuth code. It is never fetched.

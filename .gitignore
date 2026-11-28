@@ -1,11 +1,21 @@
+# Dependencies and environment secrets
 node_modules/
 .env
 .env.*
 !.env.example
+
+# Local runtime and test artifacts
 *.log
 *.har
 playwright-report/
 test-results/
+/.playwright-cli/
+/.validation/
+/.impeccable/review/
+/.superpowers/
+/github-release/
+
+# Operating system files
 .DS_Store
 Thumbs.db
 Desktop.ini

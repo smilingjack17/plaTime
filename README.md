@@ -8,6 +8,10 @@
 
 plaTime (PlayStation Playtime) brings Sony-reported game time and trophy progress into one clear, searchable list. Find a game, compare your hours, check its trophy progress, and explore earned or locked trophies with their artwork when available.
 
+The dashboard includes a five-game artwork spotlight with arrow controls and a library that scrolls inside a frame with sticky column headings. The interface follows the system motion preference.
+
+If plaTime makes your library easier to explore, consider giving this repository a ⭐.
+
 ## Features
 
 - See the PlayStation games and playtime returned for your account.
@@ -21,11 +25,18 @@ plaTime (PlayStation Playtime) brings Sony-reported game time and trophy progres
 
 ## Screenshots
 
-<img width="1325" height="487" alt="image" src="https://github.com/user-attachments/assets/0dcb173b-beb6-4c04-89cb-4f4c24f2cbb9" />
-<img width="1325" height="487" alt="image" src="https://github.com/user-attachments/assets/97aae5d5-f91d-486a-9b90-641b658f2ff1" />
-<img width="1325" height="487" alt="image" src="https://github.com/user-attachments/assets/cbcb050e-4056-4cd8-9cfd-9e29547dab60" />
-<img width="1325" height="487" alt="image" src="https://github.com/user-attachments/assets/3174496d-d54b-4e53-bac8-1b71a1817681" />
+The dashboard and trophy details below use demo data.
 
+![Play history dashboard showing total playtime, the featured game carousel, and the searchable game library](docs/screenshots/dashboard.png)
+
+<details>
+<summary>Welcome screen and trophy details</summary>
+
+![Welcome screen with controller artwork and guided connection form](docs/screenshots/welcome.png)
+
+![Game trophy details showing progress, filters, and individual trophy artwork](docs/screenshots/trophies.png)
+
+</details>
 
 ## Requirements
 
@@ -41,7 +52,7 @@ You do not need Git or command-line experience to use the Windows launcher. Down
 
 1. Install [Node.js 20 or later](https://nodejs.org/).
 2. Download this repository with **Code → Download ZIP**, then extract it.
-3. Double-click `launch-debug.bat`. It checks Node.js, installs the locked dependency if needed, starts the local app, and opens the dashboard.
+3. Double-click `launch-debug.bat` from the folder you want to run. It checks Node.js, installs the locked dependency if needed, starts the local app, and opens the dashboard.
 4. In the dashboard, choose **Open PlayStation sign-in** and sign in on Sony's official website.
 5. In that same browser session, open Sony's [NPSSO page](https://ca.account.sony.com/api/v1/ssocookie), copy the returned `npsso` value, paste it into the local app, and connect.
 
@@ -54,7 +65,7 @@ To stop the service, use **Disconnect and exit** or **Exit app**. Closing the br
 - The app binds to `127.0.0.1` on your computer and chooses an available local port. It is not designed to be hosted, exposed to your LAN, or deployed as a public website.
 - The browser sends the NPSSO value to the local Node.js app. The app exchanges it with Sony over HTTPS and keeps session credentials, account details, game history, and trophy data in process memory while it runs.
 - The NPSSO and PSN session credentials are not written to app files or browser storage. The theme preference is the only saved browser value; language selection lasts for the current page and resets to English on a new launch.
-- The app has no analytics or third-party JavaScript. Game and trophy artwork is requested from PlayStation image hosts when available.
+- The app has no analytics. All scripts and dashboard artwork are served locally. Game and trophy artwork is requested from approved PlayStation image hosts when available.
 - Loopback-only operation does not protect against malware or untrusted programs already running under your Windows account. Use a computer you trust and exit the app when finished.
 
 ## Data limits
@@ -74,3 +85,7 @@ Requires Node.js 20 or later. Run `npm ci` to install the locked dependency and 
 ## License
 
 Released under the [MIT License](LICENSE).
+
+The self-hosted Bricolage Grotesque display font is distributed under its [SIL Open Font License](public/fonts/OFL-bricolage-grotesque.txt).
+
+The self-hosted GSAP 3.15.0 animation library is distributed under the [GSAP Standard License](https://gsap.com/standard-license/).

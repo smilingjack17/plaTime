@@ -38,11 +38,11 @@ function createService() {
     calls,
     getStatus() {
       calls.push(['getStatus']);
-      return { ...status, accessToken: 'must-not-leak' };
+      return { ...status, accessToken: 'synthetic-test-status-access-token' };
     },
     getGames() {
       calls.push(['getGames']);
-      return [{ ...game, refreshToken: 'must-not-leak' }];
+      return [{ ...game, refreshToken: 'synthetic-test-status-access-token' }];
     },
     async connect(value) {
       calls.push(['connect', value]);
@@ -249,6 +249,18 @@ test('trophyRoutes_allowlistFieldsAndKeepResponsesNoStore', async () => {
         }, {
           id: 11, groupId: 'default', name: 'Nonstandard-port artwork', description: '', grade: 'bronze',
           hidden: false, earned: false, earnedAt: null, iconUrl: 'https://image.api.playstation.com:444/trophy/fixture.png',
+        }, {
+          id: 12, groupId: 'default', name: 'Legacy Sony artwork', description: '', grade: 'bronze',
+          hidden: false, earned: false, earnedAt: null,
+          iconUrl: 'http://trophy01.np.community.playstation.net/trophy/np/NPWR00001_00/fixture.PNG',
+        }, {
+          id: 13, groupId: 'default', name: 'Unlisted path', description: '', grade: 'bronze',
+          hidden: false, earned: false, earnedAt: null,
+          iconUrl: 'https://trophy01.np.community.playstation.net/other/fixture.PNG',
+        }, {
+          id: 14, groupId: 'default', name: 'Unlisted media type', description: '', grade: 'bronze',
+          hidden: false, earned: false, earnedAt: null,
+          iconUrl: 'https://trophy01.np.community.playstation.net/trophy/np/NPWR00001_00/fixture.svg',
         }],
       }] }],
     };
@@ -283,6 +295,10 @@ test('trophyRoutes_allowlistFieldsAndKeepResponsesNoStore', async () => {
     assert.equal(details.sets[0].groups[0].trophies[2].iconUrl, null);
     assert.equal(details.sets[0].groups[0].trophies[3].iconUrl, null);
     assert.equal(details.sets[0].groups[0].trophies[4].iconUrl, null);
+    assert.equal(details.sets[0].groups[0].trophies[5].iconUrl,
+      'https://trophy01.np.community.playstation.net/trophy/np/NPWR00001_00/fixture.PNG');
+    assert.equal(details.sets[0].groups[0].trophies[6].iconUrl, null);
+    assert.equal(details.sets[0].groups[0].trophies[7].iconUrl, null);
     assert.ok(!JSON.stringify(details).includes(secretDetails));
 
     const detailRetry = await fetch(`${origin}/api/games/${game.titleId}/trophies?retry=1`);
@@ -325,7 +341,7 @@ test('disconnect_clearsService', async () => {
     assert.deepEqual(await readJson(response), disconnectedStatus);
   });
   assert.deepEqual(service.calls.map(([name]) => name), ['disconnect']);
-  assert.deepEqual(service.getStatus(), { ...disconnectedStatus, accessToken: 'must-not-leak' });
+  assert.deepEqual(service.getStatus(), { ...disconnectedStatus, accessToken: 'synthetic-test-status-access-token' });
 });
 
 test('exit_clearsThenCloses', async () => {
@@ -427,6 +443,7 @@ test('staticRootServesOnlyAllowlistedFilesWithSecurityHeaders', async () => {
       assert.match(policy, /object-src 'none'/);
       assert.match(policy, /https:\/\/image\.api\.playstation\.com/);
       assert.match(policy, /https:\/\/psnobj\.prod\.dl\.playstation\.net/);
+      assert.match(policy, /https:\/\/trophy01\.np\.community\.playstation\.net\/trophy\/np\//);
       assert.equal(response.headers.get('cache-control'), 'no-store');
 
       const themeScript = await fetch(`${origin}/theme-init.js`);

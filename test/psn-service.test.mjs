@@ -456,3 +456,53 @@ test('gameTrophies_retryRecoversAfterCachedSummaryFailure', async () => {
   assert.equal(details.sets[0].groups[0].trophies[0].name, 'First trophy');
   assert.equal(service.getStatus().connected, true);
 });
+
+test('selected trophy details bypass unrelated batches and reuse the selected title lookup', async () => {
+  const titleIds = Array.from({ length: 7 }, (_, index) => `PPSA1234${index}_00`);
+  const selected = titleIds.at(-1);
+  const batches = [];
+  let releaseBulk;
+  let startedBulk;
+  const bulkGate = new Promise((resolve) => { releaseBulk = resolve; });
+  const firstBatchStarted = new Promise((resolve) => { startedBulk = resolve; });
+  const counts = { bronze: 1, silver: 0, gold: 0, platinum: 0 };
+  const service = createService({
+    async getUserPlayedGames() {
+      return { titles: titleIds.map((titleId) => ({ ...rawTitle, titleId })), totalItemCount: titleIds.length };
+    },
+    async getUserTrophiesForSpecificTitle(_authorization, _account, { npTitleIds }) {
+      const ids = npTitleIds.split(',');
+      batches.push(ids);
+      if (ids.includes(titleIds[0])) {
+        startedBulk();
+        await bulkGate;
+      }
+      return { titles: ids.map((npTitleId) => ({
+        npTitleId,
+        trophyTitles: [{
+          npCommunicationId: 'NPWR12345_00', npServiceName: 'trophy2',
+          definedTrophies: counts, earnedTrophies: counts,
+        }],
+      })) };
+    },
+    async getTitleTrophyGroups() { return { trophyGroups: [] }; },
+    async getTitleTrophies() {
+      return { trophies: [{ trophyId: 1, trophyName: 'Fixture trophy', trophyType: 'bronze' }], totalItemCount: 1 };
+    },
+    async getUserTrophiesEarnedForTitle() {
+      return { trophies: [{ trophyId: 1, earned: true }], totalItemCount: 1 };
+    },
+  });
+  await service.connect(npsso);
+  const bulk = service.getTrophySummaries();
+  await firstBatchStarted;
+  let firstResult;
+  const details = service.getGameTrophies(selected).then((result) => { firstResult = result; return result; });
+  const duplicate = service.getGameTrophies(selected);
+  await new Promise(setImmediate);
+  releaseBulk();
+  const selectedBeforeBulkFinished = firstResult?.titleId;
+  await Promise.all([bulk, details, duplicate]);
+  assert.equal(selectedBeforeBulkFinished, selected);
+  assert.equal(batches.flat().filter((id) => id === selected).length, 1);
+});

@@ -250,6 +250,7 @@ export function createPsnService({ api = sonyPsnApi, now = Date.now } = {}) {
         onlineId,
         games,
         trophySummaries: new Map(),
+        trophySummaryRequests: new Map(),
         trophyDetails: new Map(),
         lastUpdated: new Date(now()).toISOString(),
       };
@@ -269,6 +270,7 @@ export function createPsnService({ api = sonyPsnApi, now = Date.now } = {}) {
         credentials,
         games,
         trophySummaries: new Map(),
+        trophySummaryRequests: new Map(),
         trophyDetails: new Map(),
         lastUpdated: new Date(now()).toISOString(),
       };
@@ -294,6 +296,77 @@ export function createPsnService({ api = sonyPsnApi, now = Date.now } = {}) {
 
   function getGames() {
     return session?.games.map((game) => ({ ...game })) ?? [];
+  }
+
+  async function readTrophyBatch(initialSession, operation, authorization, titleIds) {
+    const cache = initialSession.trophySummaries;
+    assertSession(operation, initialSession);
+    try {
+      const response = await api.getUserTrophiesForSpecificTitle(
+        authorization,
+        'me',
+        { npTitleIds: titleIds.join(',') },
+      );
+      assertSession(operation, initialSession);
+      if (!Array.isArray(response?.titles)) throw serviceError('NETWORK_ERROR');
+
+      const requested = new Set(titleIds);
+      const returned = new Map();
+      for (const entry of response.titles) {
+        if (!requested.has(entry?.npTitleId)) continue;
+        const sets = uniqueTrophySets(Array.isArray(entry.trophyTitles) ? entry.trophyTitles : []);
+        const definedTrophies = { bronze: 0, silver: 0, gold: 0, platinum: 0 };
+        const earnedTrophies = { bronze: 0, silver: 0, gold: 0, platinum: 0 };
+        for (const set of sets) {
+          addTrophyCounts(definedTrophies, set.definedTrophies);
+          addTrophyCounts(earnedTrophies, set.earnedTrophies);
+        }
+        returned.set(entry.npTitleId, sets.length > 0
+          ? {
+            status: 'available',
+            earned: sumTrophyCounts(earnedTrophies),
+            total: sumTrophyCounts(definedTrophies),
+            earnedTrophies,
+            definedTrophies,
+            sets,
+          }
+          : { status: 'unavailable' });
+      }
+
+      for (const titleId of titleIds) {
+        cache.set(titleId, returned.get(titleId) ?? { status: 'unavailable' });
+      }
+    } catch (error) {
+      assertSession(operation, initialSession);
+      const status = error?.status ?? error?.statusCode ?? error?.response?.status;
+      if (status === 404 && titleIds.length > 1) {
+        for (const titleId of titleIds) await readTrophyBatch(initialSession, operation, authorization, [titleId]);
+        return;
+      }
+
+      const safeError = status === 404 ? serviceError('TROPHY_UNAVAILABLE') : sanitizeError(error);
+      for (const titleId of titleIds) {
+        cache.set(titleId, safeError.code === 'TROPHY_UNAVAILABLE'
+          ? { status: 'unavailable' }
+          : { status: 'error', code: safeError.code });
+      }
+    }
+  }
+
+  async function requestTrophyBatch(current, operation, authorization, titleIds) {
+    assertSession(operation, current);
+    const requests = current.trophySummaryRequests;
+    const uncached = titleIds.filter((titleId) => {
+      const summary = current.trophySummaries.get(titleId);
+      return !requests.has(titleId) && (!summary || summary.status === 'pending');
+    });
+    if (uncached.length > 0) {
+      const request = readTrophyBatch(current, operation, authorization, uncached).finally(() => {
+        for (const titleId of uncached) requests.delete(titleId);
+      });
+      for (const titleId of uncached) requests.set(titleId, request);
+    }
+    await Promise.all(titleIds.map((titleId) => requests.get(titleId)));
   }
 
   async function getTrophySummaries({ retry = false } = {}) {
@@ -331,65 +404,11 @@ export function createPsnService({ api = sonyPsnApi, now = Date.now } = {}) {
         }
       }
 
-      async function readBatch(titleIds) {
-        assertSession(operation, initialSession);
-        try {
-          const response = await api.getUserTrophiesForSpecificTitle(
-            authorization,
-            'me',
-            { npTitleIds: titleIds.join(',') },
-          );
-          assertSession(operation, initialSession);
-          if (!Array.isArray(response?.titles)) throw serviceError('NETWORK_ERROR');
-
-          const requested = new Set(titleIds);
-          const returned = new Map();
-          for (const entry of response.titles) {
-            if (!requested.has(entry?.npTitleId)) continue;
-            const sets = uniqueTrophySets(Array.isArray(entry.trophyTitles) ? entry.trophyTitles : []);
-            const definedTrophies = { bronze: 0, silver: 0, gold: 0, platinum: 0 };
-            const earnedTrophies = { bronze: 0, silver: 0, gold: 0, platinum: 0 };
-            for (const set of sets) {
-              addTrophyCounts(definedTrophies, set.definedTrophies);
-              addTrophyCounts(earnedTrophies, set.earnedTrophies);
-            }
-            returned.set(entry.npTitleId, sets.length > 0
-              ? {
-                status: 'available',
-                earned: sumTrophyCounts(earnedTrophies),
-                total: sumTrophyCounts(definedTrophies),
-                earnedTrophies,
-                definedTrophies,
-                sets,
-              }
-              : { status: 'unavailable' });
-          }
-
-          for (const titleId of titleIds) {
-            cache.set(titleId, returned.get(titleId) ?? { status: 'unavailable' });
-          }
-        } catch (error) {
-          assertSession(operation, initialSession);
-          const status = error?.status ?? error?.statusCode ?? error?.response?.status;
-          if (status === 404 && titleIds.length > 1) {
-            for (const titleId of titleIds) await readBatch([titleId]);
-            return;
-          }
-
-          const safeError = status === 404 ? serviceError('TROPHY_UNAVAILABLE') : sanitizeError(error);
-          for (const titleId of titleIds) {
-            cache.set(titleId, safeError.code === 'TROPHY_UNAVAILABLE'
-              ? { status: 'unavailable' }
-              : { status: 'error', code: safeError.code });
-          }
-        }
-      }
-
       if (authorization) {
         for (let index = 0; index < pendingIds.length; index += 5) {
           const batch = pendingIds.slice(index, index + 5);
           if (batch.every((titleId) => cache.get(titleId)?.status !== 'pending')) continue;
-          await readBatch(batch);
+          await requestTrophyBatch(initialSession, operation, authorization, batch);
         }
       }
 
@@ -437,14 +456,7 @@ export function createPsnService({ api = sonyPsnApi, now = Date.now } = {}) {
     }
 
     const operation = generation;
-    const requestedSession = session;
-    await getTrophySummaries({ retry });
-    assertSession(operation, requestedSession);
     const activeSession = session;
-    const summary = activeSession.trophySummaries.get(titleId);
-    if (!summary || summary.status === 'unavailable') throw serviceError('TROPHY_UNAVAILABLE');
-    if (summary.status === 'error') throw serviceError(summary.code);
-
     const cached = activeSession.trophyDetails.get(titleId);
     if (cached) return cached;
 
@@ -452,18 +464,19 @@ export function createPsnService({ api = sonyPsnApi, now = Date.now } = {}) {
       try {
         const credentials = await renewCredentials(operation, activeSession);
         const authorization = { accessToken: credentials.accessToken };
+        const summaries = activeSession.trophySummaries;
+        if (retry && summaries.get(titleId)?.status === 'error') summaries.delete(titleId);
+        await requestTrophyBatch(activeSession, operation, authorization, [titleId]);
+        assertSession(operation, activeSession);
+        const summary = summaries.get(titleId);
+        if (!summary || summary.status === 'unavailable') throw serviceError('TROPHY_UNAVAILABLE');
+        if (summary.status === 'error') throw serviceError(summary.code);
         const sets = [];
 
         for (const set of summary.sets) {
           assertSession(operation, activeSession);
           const options = { npServiceName: set.npServiceName };
-          const groupResponse = await api.getTitleTrophyGroups(
-            authorization,
-            set.npCommunicationId,
-            options,
-          );
-          assertSession(operation, activeSession);
-          const definitions = await loadAllTrophies(async ({ limit, offset }) => {
+          const readDefinitions = async ({ limit, offset }) => {
             assertSession(operation, activeSession);
             const page = await api.getTitleTrophies(
               authorization,
@@ -473,9 +486,8 @@ export function createPsnService({ api = sonyPsnApi, now = Date.now } = {}) {
             );
             assertSession(operation, activeSession);
             return page;
-          });
-          assertSession(operation, activeSession);
-          const earnedStatuses = await loadAllTrophies(async ({ limit, offset }) => {
+          };
+          const readEarned = async ({ limit, offset }) => {
             assertSession(operation, activeSession);
             const page = await api.getUserTrophiesEarnedForTitle(
               authorization,
@@ -486,7 +498,12 @@ export function createPsnService({ api = sonyPsnApi, now = Date.now } = {}) {
             );
             assertSession(operation, activeSession);
             return page;
-          });
+          };
+          const [groupResponse, definitions, earnedStatuses] = await Promise.all([
+            api.getTitleTrophyGroups(authorization, set.npCommunicationId, options),
+            loadAllTrophies(readDefinitions),
+            loadAllTrophies(readEarned),
+          ]);
           assertSession(operation, activeSession);
 
           const earnedById = new Map(earnedStatuses.map((trophy) => [trophy.trophyId, trophy]));

@@ -11,17 +11,18 @@ const localeByLanguage = {
 };
 const translations = {
   en: {
+    previousGame: 'Previous game', nextGame: 'Next game', featuredPosition: 'Game {index} of {total}: {title}',
     skipToContent: 'Skip to content', brandHome: 'PlayStation Playtime home', language: 'Language',
     themeDark: 'Dark mode', themeLight: 'Light mode', switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
     exitApp: 'Exit app', notConnected: 'Not connected', connectedPsn: 'Connected to PSN',
     welcomeTitleFirst: 'Your time,', welcomeTitleSecond: 'game by game.',
     welcomeLead: 'A clear view of the games you play, how long you have spent with them, and when you last played.',
-    connectStepsLabel: 'Connect your PlayStation account', signInTitle: 'Sign in with Sony',
+    connectStepsLabel: 'How to connect', signInTitle: 'Sign in with Sony',
     signInCopy: "Use your usual browser session. Your PlayStation password and one-time code stay on Sony's site.",
     signInLink: 'Open PlayStation sign-in', tokenTitle: 'Copy your session token',
     tokenCopy: "In the same browser session, open Sony's NPSSO page and copy the 64-character value it returns.",
     tokenLink: "Open Sony's NPSSO page", loadHistoryTitle: 'Load your play history',
-    loadHistoryCopy: 'Paste that token below. It goes to this app on your computer, is exchanged with Sony over HTTPS, and is cleared from the field.',
+    loadHistoryCopy: 'Paste that token into the form. It goes to this app on your computer, is exchanged with Sony over HTTPS, and is cleared from the field.',
     connectAccount: 'Connect your account', connectIntro: 'PlayStation Playtime does not ask for your email, password, or one-time code.',
     noScript: 'JavaScript must be enabled to connect securely to the local app.', npssoLabel: 'NPSSO session token',
     npssoTitle: "Enter the 64-character NPSSO value returned by Sony's page.",
@@ -77,17 +78,18 @@ const translations = {
     minutesUnit: 'min', hoursUnit: 'hr', lessThanMinute: '< 1 min', zeroMinutes: '0 min',
   },
   tr: {
+    previousGame: 'Önceki oyun', nextGame: 'Sonraki oyun', featuredPosition: 'Oyun {index} / {total}: {title}',
     skipToContent: 'İçeriğe geç', brandHome: 'PlayStation Playtime ana sayfa', language: 'Dil',
     themeDark: 'Koyu tema', themeLight: 'Açık tema', switchToDark: 'Koyu temaya geç', switchToLight: 'Açık temaya geç',
     exitApp: 'Uygulamadan çık', notConnected: 'Bağlı değil', connectedPsn: 'PSN bağlantısı kuruldu',
     welcomeTitleFirst: 'Her oyunda', welcomeTitleSecond: 'geçen süreniz.',
     welcomeLead: 'Oynadığınız oyunları, onlara ayırdığınız süreyi ve en son ne zaman oynadığınızı kolayca görün.',
-    connectStepsLabel: 'PlayStation hesabınızı bağlayın', signInTitle: "Sony'de oturum açın",
+    connectStepsLabel: 'Nasıl bağlanılır?', signInTitle: "Sony'de oturum açın",
     signInCopy: 'Kullandığınız tarayıcı oturumunu açın. PlayStation parolanız ve tek kullanımlık kodunuz Sony sitesinde kalır.',
     signInLink: 'PlayStation oturum açma sayfasını aç', tokenTitle: 'Oturum anahtarınızı kopyalayın',
     tokenCopy: "Aynı tarayıcı oturumunda Sony'nin NPSSO sayfasını açın ve dönen 64 karakterlik değeri kopyalayın.",
     tokenLink: "Sony'nin NPSSO sayfasını aç", loadHistoryTitle: 'Oyun geçmişinizi yükleyin',
-    loadHistoryCopy: 'Anahtarı aşağıya yapıştırın. Bilgisayarınızdaki bu uygulamaya gönderilir, Sony ile HTTPS üzerinden değiştirilir ve alandan silinir.',
+    loadHistoryCopy: 'Anahtarı forma yapıştırın. Bilgisayarınızdaki bu uygulamaya gönderilir, Sony ile HTTPS üzerinden değiştirilir ve alandan silinir.',
     connectAccount: 'Hesabınızı bağlayın', connectIntro: 'PlayStation Playtime e-posta adresinizi, parolanızı veya tek kullanımlık kodunuzu istemez.',
     noScript: 'Yerel uygulamaya güvenli biçimde bağlanmak için JavaScript etkin olmalıdır.', npssoLabel: 'NPSSO oturum anahtarı',
     npssoTitle: "Sony sayfasında gösterilen 64 karakterlik NPSSO değerini girin.",
@@ -143,17 +145,18 @@ const translations = {
     minutesUnit: 'dk', hoursUnit: 'sa', lessThanMinute: '< 1 dk', zeroMinutes: '0 dk',
   },
   de: {
+    previousGame: 'Vorheriges Spiel', nextGame: 'Nächstes Spiel', featuredPosition: 'Spiel {index} von {total}: {title}',
     skipToContent: 'Zum Inhalt springen', brandHome: 'PlayStation Playtime – Startseite', language: 'Sprache',
     themeDark: 'Dunkles Design', themeLight: 'Helles Design', switchToDark: 'Zum dunklen Design wechseln', switchToLight: 'Zum hellen Design wechseln',
     exitApp: 'App beenden', notConnected: 'Nicht verbunden', connectedPsn: 'Mit PSN verbunden',
     welcomeTitleFirst: 'Deine Spielzeit,', welcomeTitleSecond: 'Spiel für Spiel.',
     welcomeLead: 'Sieh auf einen Blick, welche Spiele du spielst, wie viel Zeit du damit verbringst und wann du zuletzt gespielt hast.',
-    connectStepsLabel: 'PlayStation-Konto verbinden', signInTitle: 'Bei Sony anmelden',
+    connectStepsLabel: 'So stellst du die Verbindung her', signInTitle: 'Bei Sony anmelden',
     signInCopy: 'Melde dich in deinem gewohnten Browser an. Dein PlayStation-Passwort und Einmalcode bleiben auf der Sony-Website.',
     signInLink: 'PlayStation-Anmeldung öffnen', tokenTitle: 'Sitzungstoken kopieren',
     tokenCopy: 'Öffne im selben Browser die NPSSO-Seite von Sony und kopiere den dort angezeigten 64-stelligen Wert.',
     tokenLink: 'NPSSO-Seite von Sony öffnen', loadHistoryTitle: 'Spielverlauf laden',
-    loadHistoryCopy: 'Füge das Token unten ein. Es wird an diese App auf deinem Computer gesendet, über HTTPS mit Sony ausgetauscht und anschließend aus dem Feld gelöscht.',
+    loadHistoryCopy: 'Füge das Token in das Formular ein. Es wird an diese App auf deinem Computer gesendet, über HTTPS mit Sony ausgetauscht und anschließend aus dem Feld gelöscht.',
     connectAccount: 'Konto verbinden', connectIntro: 'PlayStation Playtime fragt nicht nach deiner E-Mail-Adresse, deinem Passwort oder einem Einmalcode.',
     noScript: 'JavaScript muss aktiviert sein, damit die lokale App eine sichere Verbindung herstellen kann.', npssoLabel: 'NPSSO-Sitzungstoken',
     npssoTitle: 'Gib den 64-stelligen NPSSO-Wert von Sonys Seite ein.',
@@ -209,17 +212,18 @@ const translations = {
     minutesUnit: 'Min.', hoursUnit: 'Std.', lessThanMinute: '< 1 Min.', zeroMinutes: '0 Min.',
   },
   fr: {
+    previousGame: 'Jeu précédent', nextGame: 'Jeu suivant', featuredPosition: 'Jeu {index} sur {total} : {title}',
     skipToContent: 'Aller au contenu', brandHome: 'Accueil PlayStation Playtime', language: 'Langue',
     themeDark: 'Mode sombre', themeLight: 'Mode clair', switchToDark: 'Passer au mode sombre', switchToLight: 'Passer au mode clair',
     exitApp: 'Quitter l’application', notConnected: 'Non connecté', connectedPsn: 'Connecté au PSN',
     welcomeTitleFirst: 'Votre temps de jeu,', welcomeTitleSecond: 'jeu après jeu.',
     welcomeLead: 'Découvrez les jeux auxquels vous jouez, le temps passé sur chacun et la date de votre dernière partie.',
-    connectStepsLabel: 'Connecter votre compte PlayStation', signInTitle: 'Se connecter à Sony',
+    connectStepsLabel: 'Comment se connecter', signInTitle: 'Se connecter à Sony',
     signInCopy: 'Utilisez votre session de navigateur habituelle. Votre mot de passe PlayStation et votre code à usage unique restent sur le site de Sony.',
     signInLink: 'Ouvrir la connexion PlayStation', tokenTitle: 'Copier votre jeton de session',
     tokenCopy: 'Dans la même session de navigateur, ouvrez la page NPSSO de Sony et copiez la valeur de 64 caractères affichée.',
     tokenLink: 'Ouvrir la page NPSSO de Sony', loadHistoryTitle: 'Charger votre historique de jeu',
-    loadHistoryCopy: 'Collez le jeton ci-dessous. Il est envoyé à cette application sur votre ordinateur, échangé avec Sony via HTTPS, puis effacé du champ.',
+    loadHistoryCopy: 'Collez le jeton dans le formulaire. Il est envoyé à cette application sur votre ordinateur, échangé avec Sony via HTTPS, puis effacé du champ.',
     connectAccount: 'Connecter votre compte', connectIntro: 'PlayStation Playtime ne demande ni votre adresse e-mail, ni votre mot de passe, ni votre code à usage unique.',
     noScript: 'JavaScript doit être activé pour se connecter de façon sécurisée à l’application locale.', npssoLabel: 'Jeton de session NPSSO',
     npssoTitle: 'Saisissez la valeur NPSSO de 64 caractères renvoyée par la page de Sony.',
@@ -275,17 +279,18 @@ const translations = {
     minutesUnit: 'min', hoursUnit: 'h', lessThanMinute: '< 1 min', zeroMinutes: '0 min',
   },
   ja: {
+    previousGame: '前のゲーム', nextGame: '次のゲーム', featuredPosition: '{total} 件中 {index} 件目：{title}',
     skipToContent: '本文へ移動', brandHome: 'PlayStation Playtime ホーム', language: '言語',
     themeDark: 'ダークモード', themeLight: 'ライトモード', switchToDark: 'ダークモードに切り替え', switchToLight: 'ライトモードに切り替え',
     exitApp: 'アプリを終了', notConnected: '未接続', connectedPsn: 'PSNに接続済み',
     welcomeTitleFirst: 'プレイ時間を、', welcomeTitleSecond: 'ゲームごとに。',
     welcomeLead: 'プレイしたゲーム、それぞれのプレイ時間、最後に遊んだ日をひと目で確認できます。',
-    connectStepsLabel: 'PlayStationアカウントを接続', signInTitle: 'Sonyにサインイン',
+    connectStepsLabel: '接続方法', signInTitle: 'Sonyにサインイン',
     signInCopy: 'いつものブラウザーでサインインしてください。PlayStationのパスワードとワンタイムコードはSonyのサイトから送信されません。',
     signInLink: 'PlayStationのサインインを開く', tokenTitle: 'セッショントークンをコピー',
     tokenCopy: '同じブラウザーセッションでSonyのNPSSOページを開き、表示された64文字の値をコピーしてください。',
     tokenLink: 'SonyのNPSSOページを開く', loadHistoryTitle: 'プレイ履歴を読み込む',
-    loadHistoryCopy: '下にトークンを貼り付けます。トークンはこのPC上のアプリに送信され、HTTPS経由でSonyと交換された後、入力欄から消去されます。',
+    loadHistoryCopy: 'トークンをフォームに貼り付けます。トークンはこのPC上のアプリに送信され、HTTPS経由でSonyと交換された後、入力欄から消去されます。',
     connectAccount: 'アカウントを接続', connectIntro: 'PlayStation Playtimeがメールアドレス、パスワード、ワンタイムコードを尋ねることはありません。',
     noScript: 'ローカルアプリに安全に接続するにはJavaScriptを有効にしてください。', npssoLabel: 'NPSSOセッショントークン',
     npssoTitle: 'Sonyのページに表示された64文字のNPSSO値を入力してください。',
@@ -341,17 +346,18 @@ const translations = {
     minutesUnit: '分', hoursUnit: '時間', lessThanMinute: '1分未満', zeroMinutes: '0分',
   },
   es: {
+    previousGame: 'Juego anterior', nextGame: 'Siguiente juego', featuredPosition: 'Juego {index} de {total}: {title}',
     skipToContent: 'Saltar al contenido', brandHome: 'Inicio de PlayStation Playtime', language: 'Idioma',
     themeDark: 'Modo oscuro', themeLight: 'Modo claro', switchToDark: 'Cambiar al modo oscuro', switchToLight: 'Cambiar al modo claro',
     exitApp: 'Salir de la aplicación', notConnected: 'Sin conexión', connectedPsn: 'Conectado a PSN',
     welcomeTitleFirst: 'Tu tiempo de juego,', welcomeTitleSecond: 'juego a juego.',
     welcomeLead: 'Consulta los juegos a los que juegas, cuánto tiempo llevas en cada uno y cuándo jugaste por última vez.',
-    connectStepsLabel: 'Conecta tu cuenta de PlayStation', signInTitle: 'Inicia sesión en Sony',
+    connectStepsLabel: 'Cómo conectarte', signInTitle: 'Inicia sesión en Sony',
     signInCopy: 'Usa tu sesión habitual del navegador. Tu contraseña de PlayStation y el código de un solo uso permanecen en el sitio de Sony.',
     signInLink: 'Abrir el inicio de sesión de PlayStation', tokenTitle: 'Copia el token de sesión',
     tokenCopy: 'En la misma sesión del navegador, abre la página NPSSO de Sony y copia el valor de 64 caracteres que muestra.',
     tokenLink: 'Abrir la página NPSSO de Sony', loadHistoryTitle: 'Carga tu historial de juego',
-    loadHistoryCopy: 'Pega el token abajo. Se envía a esta aplicación en tu ordenador, se intercambia con Sony mediante HTTPS y se borra del campo.',
+    loadHistoryCopy: 'Pega el token en el formulario. Se envía a esta aplicación en tu ordenador, se intercambia con Sony mediante HTTPS y se borra del campo.',
     connectAccount: 'Conecta tu cuenta', connectIntro: 'PlayStation Playtime no te pide el correo, la contraseña ni el código de un solo uso.',
     noScript: 'Debes activar JavaScript para conectarte de forma segura a la aplicación local.', npssoLabel: 'Token de sesión NPSSO',
     npssoTitle: 'Introduce el valor NPSSO de 64 caracteres que devuelve la página de Sony.',
@@ -407,17 +413,18 @@ const translations = {
     minutesUnit: 'min', hoursUnit: 'h', lessThanMinute: '< 1 min', zeroMinutes: '0 min',
   },
   zh: {
+    previousGame: '上一款游戏', nextGame: '下一款游戏', featuredPosition: '第 {index} 款，共 {total} 款：{title}',
     skipToContent: '跳转到正文', brandHome: 'PlayStation Playtime 首页', language: '语言',
     themeDark: '深色模式', themeLight: '浅色模式', switchToDark: '切换到深色模式', switchToLight: '切换到浅色模式',
     exitApp: '退出应用', notConnected: '未连接', connectedPsn: '已连接 PSN',
     welcomeTitleFirst: '逐个游戏，', welcomeTitleSecond: '查看游玩时间。',
     welcomeLead: '清楚查看你玩过哪些游戏、每款游戏花了多少时间，以及上次游玩的日期。',
-    connectStepsLabel: '连接 PlayStation 账户', signInTitle: '登录 Sony',
+    connectStepsLabel: '如何连接', signInTitle: '登录 Sony',
     signInCopy: '使用你常用的浏览器会话。PlayStation 密码和一次性验证码会保留在 Sony 网站。',
     signInLink: '打开 PlayStation 登录页面', tokenTitle: '复制会话令牌',
     tokenCopy: '在同一浏览器会话中打开 Sony 的 NPSSO 页面，并复制页面返回的 64 位字符。',
     tokenLink: '打开 Sony 的 NPSSO 页面', loadHistoryTitle: '加载游玩记录',
-    loadHistoryCopy: '将令牌粘贴到下方。它会发送到电脑上的本地应用，通过 HTTPS 与 Sony 交换，然后从输入框中清除。',
+    loadHistoryCopy: '将令牌粘贴到表单中。它会发送到电脑上的本地应用，通过 HTTPS 与 Sony 交换，然后从输入框中清除。',
     connectAccount: '连接账户', connectIntro: 'PlayStation Playtime 不会询问你的邮箱、密码或一次性验证码。',
     noScript: '请启用 JavaScript，以便安全连接到本地应用。', npssoLabel: 'NPSSO 会话令牌',
     npssoTitle: '输入 Sony 页面返回的 64 位 NPSSO 值。',
@@ -473,17 +480,18 @@ const translations = {
     minutesUnit: '分钟', hoursUnit: '小时', lessThanMinute: '不到 1 分钟', zeroMinutes: '0 分钟',
   },
   pt: {
+    previousGame: 'Jogo anterior', nextGame: 'Próximo jogo', featuredPosition: 'Jogo {index} de {total}: {title}',
     skipToContent: 'Ir para o conteúdo', brandHome: 'Início do PlayStation Playtime', language: 'Idioma',
     themeDark: 'Modo escuro', themeLight: 'Modo claro', switchToDark: 'Mudar para o modo escuro', switchToLight: 'Mudar para o modo claro',
     exitApp: 'Sair do aplicativo', notConnected: 'Desconectado', connectedPsn: 'Conectado à PSN',
     welcomeTitleFirst: 'Seu tempo de jogo,', welcomeTitleSecond: 'jogo por jogo.',
     welcomeLead: 'Veja os jogos que você joga, quanto tempo passou em cada um e quando jogou pela última vez.',
-    connectStepsLabel: 'Conectar sua conta PlayStation', signInTitle: 'Entrar na Sony',
+    connectStepsLabel: 'Como conectar', signInTitle: 'Entrar na Sony',
     signInCopy: 'Use sua sessão habitual do navegador. Sua senha da PlayStation e o código de uso único ficam no site da Sony.',
     signInLink: 'Abrir o acesso da PlayStation', tokenTitle: 'Copiar o token da sessão',
     tokenCopy: 'Na mesma sessão do navegador, abra a página NPSSO da Sony e copie o valor de 64 caracteres exibido.',
     tokenLink: 'Abrir a página NPSSO da Sony', loadHistoryTitle: 'Carregar seu histórico de jogos',
-    loadHistoryCopy: 'Cole o token abaixo. Ele é enviado ao aplicativo no seu computador, trocado com a Sony por HTTPS e removido do campo.',
+    loadHistoryCopy: 'Cole o token no formulário. Ele é enviado ao aplicativo no seu computador, trocado com a Sony por HTTPS e removido do campo.',
     connectAccount: 'Conectar sua conta', connectIntro: 'O PlayStation Playtime não pede seu e-mail, senha nem código de uso único.',
     noScript: 'O JavaScript precisa estar ativado para conectar com segurança ao aplicativo local.', npssoLabel: 'Token de sessão NPSSO',
     npssoTitle: 'Digite o valor NPSSO de 64 caracteres retornado pela página da Sony.',
@@ -539,17 +547,18 @@ const translations = {
     minutesUnit: 'min', hoursUnit: 'h', lessThanMinute: '< 1 min', zeroMinutes: '0 min',
   },
   it: {
+    previousGame: 'Gioco precedente', nextGame: 'Gioco successivo', featuredPosition: 'Gioco {index} di {total}: {title}',
     skipToContent: 'Vai al contenuto', brandHome: 'Home di PlayStation Playtime', language: 'Lingua',
     themeDark: 'Modalità scura', themeLight: 'Modalità chiara', switchToDark: 'Passa alla modalità scura', switchToLight: 'Passa alla modalità chiara',
     exitApp: 'Esci dall’app', notConnected: 'Non connesso', connectedPsn: 'Connesso a PSN',
     welcomeTitleFirst: 'Il tuo tempo,', welcomeTitleSecond: 'gioco per gioco.',
     welcomeLead: 'Scopri a quali giochi giochi, quanto tempo hai dedicato a ciascuno e quando hai giocato l’ultima volta.',
-    connectStepsLabel: 'Collega il tuo account PlayStation', signInTitle: 'Accedi a Sony',
+    connectStepsLabel: 'Come connetterti', signInTitle: 'Accedi a Sony',
     signInCopy: 'Usa la sessione abituale del browser. La password PlayStation e il codice monouso restano sul sito Sony.',
     signInLink: 'Apri l’accesso PlayStation', tokenTitle: 'Copia il token di sessione',
     tokenCopy: 'Nella stessa sessione del browser, apri la pagina NPSSO di Sony e copia il valore di 64 caratteri visualizzato.',
     tokenLink: 'Apri la pagina NPSSO di Sony', loadHistoryTitle: 'Carica la cronologia di gioco',
-    loadHistoryCopy: 'Incolla il token qui sotto. Viene inviato all’app sul tuo computer, scambiato con Sony tramite HTTPS e poi rimosso dal campo.',
+    loadHistoryCopy: 'Incolla il token nel modulo. Viene inviato all’app sul tuo computer, scambiato con Sony tramite HTTPS e poi rimosso dal campo.',
     connectAccount: 'Collega il tuo account', connectIntro: 'PlayStation Playtime non chiede il tuo indirizzo e-mail, la password o il codice monouso.',
     noScript: 'Per collegarti in modo sicuro all’app locale, JavaScript deve essere attivo.', npssoLabel: 'Token di sessione NPSSO',
     npssoTitle: 'Inserisci il valore NPSSO di 64 caratteri restituito dalla pagina Sony.',
@@ -605,17 +614,18 @@ const translations = {
     minutesUnit: 'min', hoursUnit: 'ore', lessThanMinute: '< 1 min', zeroMinutes: '0 min',
   },
   ko: {
+    previousGame: '이전 게임', nextGame: '다음 게임', featuredPosition: '{total}개 중 {index}번째 게임: {title}',
     skipToContent: '본문으로 건너뛰기', brandHome: 'PlayStation Playtime 홈', language: '언어',
     themeDark: '다크 모드', themeLight: '라이트 모드', switchToDark: '다크 모드로 전환', switchToLight: '라이트 모드로 전환',
     exitApp: '앱 종료', notConnected: '연결되지 않음', connectedPsn: 'PSN에 연결됨',
     welcomeTitleFirst: '게임마다 확인하는', welcomeTitleSecond: '나의 플레이 시간.',
     welcomeLead: '플레이한 게임과 각 게임의 플레이 시간, 마지막으로 플레이한 날짜를 한눈에 확인하세요.',
-    connectStepsLabel: 'PlayStation 계정 연결', signInTitle: 'Sony에 로그인',
+    connectStepsLabel: '연결 방법', signInTitle: 'Sony에 로그인',
     signInCopy: '평소 사용하는 브라우저 세션을 이용하세요. PlayStation 비밀번호와 일회용 코드는 Sony 사이트에만 입력합니다.',
     signInLink: 'PlayStation 로그인 열기', tokenTitle: '세션 토큰 복사',
     tokenCopy: '같은 브라우저 세션에서 Sony NPSSO 페이지를 열고 표시된 64자 값을 복사하세요.',
     tokenLink: 'Sony NPSSO 페이지 열기', loadHistoryTitle: '플레이 기록 불러오기',
-    loadHistoryCopy: '아래에 토큰을 붙여 넣으세요. 토큰은 이 PC의 앱으로 전송되어 HTTPS로 Sony와 교환된 뒤 입력란에서 지워집니다.',
+    loadHistoryCopy: '입력란에 토큰을 붙여 넣으세요. 토큰은 이 PC의 앱으로 전송되어 HTTPS로 Sony와 교환된 뒤 입력란에서 지워집니다.',
     connectAccount: '계정 연결', connectIntro: 'PlayStation Playtime은 이메일, 비밀번호 또는 일회용 코드를 요청하지 않습니다.',
     noScript: '로컬 앱에 안전하게 연결하려면 JavaScript를 사용 설정해야 합니다.', npssoLabel: 'NPSSO 세션 토큰',
     npssoTitle: 'Sony 페이지에서 받은 64자 NPSSO 값을 입력하세요.',
@@ -688,6 +698,8 @@ const state = {
   trophyLoading: false,
   selectedGame: null,
   trophyDetails: null,
+  trophyDetailCache: new Map(),
+  trophyDetailRequest: null,
   trophyDetailError: null,
   trophyFilter: 'all',
   revealHiddenTrophies: false,
@@ -697,6 +709,8 @@ const state = {
   lastUpdated: null,
   onlineId: null,
   liveMessage: null,
+  featuredGames: [],
+  featuredIndex: 0,
 };
 
 function getLocale() {
@@ -739,12 +753,23 @@ const el = {
   lastRefreshed: document.querySelector('#last-refreshed'),
   topGames: document.querySelector('#top-games'),
   topGamesEmpty: document.querySelector('#top-games-empty'),
+  featuredCarousel: document.querySelector('#featured-carousel'),
+  featuredControls: document.querySelector('#featured-controls'),
+  featuredPrevious: document.querySelector('#featured-prev'),
+  featuredNext: document.querySelector('#featured-next'),
+  featuredIndex: document.querySelector('#featured-index'),
+  featuredStatus: document.querySelector('#featured-status'),
+  featuredGame: document.querySelector('#featured-game'),
+  featuredArt: document.querySelector('#featured-art'),
+  featuredTime: document.querySelector('#featured-time'),
+  featuredTitle: document.querySelector('#featured-title'),
   gameSearch: document.querySelector('#game-search'),
   platformFilter: document.querySelector('#platform-filter'),
   resultsCount: document.querySelector('#results-count'),
   trophyLoadNote: document.querySelector('#trophy-load-note'),
   trophyLoadMessage: document.querySelector('#trophy-load-message'),
   trophyRetryButton: document.querySelector('#trophy-retry-button'),
+  tableRegion: document.querySelector('.table-region'),
   table: document.querySelector('#game-table'),
   gamesBody: document.querySelector('#games-body'),
   noResults: document.querySelector('#no-results'),
@@ -859,6 +884,9 @@ function updateControls() {
   el.headerExit.hidden = !state.connected;
   el.headerExit.disabled = state.busy;
   el.refreshButton.disabled = !state.connected || state.busy;
+  el.featuredGame.disabled = state.busy;
+  el.featuredPrevious.disabled = state.busy;
+  el.featuredNext.disabled = state.busy;
   el.disconnectButton.disabled = !state.connected || state.busy;
   el.exitButton.disabled = !state.connected || state.busy;
   el.gameSearch.disabled = !state.connected || state.busy;
@@ -874,6 +902,9 @@ function setBusy(busy) {
 function setConnected(connected, onlineId = null) {
   state.connected = connected;
   if (!connected) {
+    state.trophyDetailRequest?.abort();
+    state.trophyDetailRequest = null;
+    state.trophyDetailCache.clear();
     state.trophyObserver?.disconnect();
     state.trophyObserver = null;
     if (el.trophyDialog.open) el.trophyDialog.close();
@@ -957,14 +988,14 @@ function formatDateTime(value) {
   return Number.isNaN(date.getTime()) ? t('notYet') : new Intl.DateTimeFormat(getLocale(), { dateStyle: 'medium', timeStyle: 'short' }).format(date);
 }
 
-function safeArtworkUrl(value) {
+function safeArtworkUrl(value, { trophy = false } = {}) {
   if (typeof value !== 'string') return null;
   try {
     const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password || url.port || !artHosts.has(url.hostname)) {
-      return null;
-    }
-    return url.href;
+    if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
+    const legacyTrophyArtwork = trophy && url.hostname === 'trophy01.np.community.playstation.net'
+      && /^\/trophy\/np\/.*\.(?:png|jpe?g|webp)$/i.test(url.pathname);
+    return artHosts.has(url.hostname) || legacyTrophyArtwork ? url.href : null;
   } catch {
     return null;
   }
@@ -998,7 +1029,7 @@ function createTrophyFallback(grade) {
   fallback.setAttribute('aria-hidden', 'true');
 
   const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-  svg.setAttribute('viewBox', '0 0 32 32');
+  svg.setAttribute('viewBox', '0 0 32 27');
   svg.setAttribute('focusable', 'false');
   svg.setAttribute('aria-hidden', 'true');
   const cup = document.createElementNS('http://www.w3.org/2000/svg', 'path');
@@ -1013,23 +1044,29 @@ function createTrophyFallback(grade) {
   return fallback;
 }
 
-function createTrophyArtwork(trophy, hiddenLocked) {
-  const artworkUrl = hiddenLocked ? null : safeArtworkUrl(trophy.iconUrl);
+function createTrophyArtwork(trophy, { hiddenLocked, eager }) {
+  const artworkUrl = hiddenLocked ? null : safeArtworkUrl(trophy.iconUrl, { trophy: true });
   if (!artworkUrl) return createTrophyFallback(trophy.grade);
 
+  const slot = document.createElement('span');
+  slot.className = 'trophy-artwork-slot';
+  slot.setAttribute('aria-hidden', 'true');
   const image = document.createElement('img');
   image.className = 'trophy-artwork';
   image.alt = '';
-  image.setAttribute('aria-hidden', 'true');
-  image.loading = 'lazy';
+  image.width = 36;
+  image.height = 36;
+  image.loading = eager ? 'eager' : 'lazy';
   image.decoding = 'async';
   image.referrerPolicy = 'no-referrer';
-  image.addEventListener('error', () => image.replaceWith(createTrophyFallback(trophy.grade)), { once: true });
+  image.addEventListener('load', () => slot.classList.add('has-artwork'), { once: true });
+  image.addEventListener('error', () => image.remove(), { once: true });
+  slot.append(createTrophyFallback(trophy.grade), image);
   image.src = artworkUrl;
-  return image;
+  return slot;
 }
 
-function createCover(game) {
+function createCover(game, { decorative = false, eager = false } = {}) {
   const frame = document.createElement('span');
   frame.className = 'cover-frame';
 
@@ -1041,10 +1078,10 @@ function createCover(game) {
 
   const image = document.createElement('img');
   image.className = 'cover-image';
-  image.alt = `${game.title} — ${t('coverArt')}`;
+  image.alt = decorative ? '' : `${game.title} — ${t('coverArt')}`;
   image.width = 48;
   image.height = 60;
-  image.loading = 'lazy';
+  image.loading = eager ? 'eager' : 'lazy';
   image.decoding = 'async';
   image.referrerPolicy = 'no-referrer';
   image.addEventListener('error', () => {
@@ -1064,20 +1101,19 @@ function createGameRow(game) {
     openTrophyDialog(game);
   });
 
-  const coverCell = document.createElement('td');
-  coverCell.append(createCover(game));
-  row.append(coverCell);
-
-  const titleCell = document.createElement('td');
+  const titleCell = document.createElement('th');
+  titleCell.scope = 'row';
+  titleCell.className = 'game-identity';
   const titleButton = document.createElement('button');
   titleButton.className = 'game-title-button';
   titleButton.type = 'button';
+  titleButton.setAttribute('aria-haspopup', 'dialog');
   titleButton.setAttribute('aria-label', t('viewTrophyDetails', { title: game.title }));
   titleButton.addEventListener('click', () => openTrophyDialog(game));
   const title = document.createElement('span');
   title.className = 'game-title';
   title.textContent = game.title;
-  titleButton.append(title);
+  titleButton.append(createCover(game, { decorative: true }), title);
   titleCell.append(titleButton);
   row.append(titleCell);
 
@@ -1086,7 +1122,6 @@ function createGameRow(game) {
   platform.className = 'platform-tag';
   platform.textContent = game.platform === 'Unknown' ? t('unknown') : game.platform;
   platformCell.append(platform);
-  row.append(platformCell);
 
   const durationCell = document.createElement('td');
   durationCell.className = 'duration-cell';
@@ -1095,7 +1130,7 @@ function createGameRow(game) {
 
   const trophyCell = document.createElement('td');
   trophyCell.className = 'trophy-cell';
-  row.append(trophyCell);
+  row.append(trophyCell, platformCell);
 
   const firstPlayedCell = document.createElement('td');
   firstPlayedCell.className = 'date-cell';
@@ -1169,6 +1204,15 @@ function trophyRows(details) {
     : []);
 }
 
+function showTrophyCompletion(earned, total) {
+  if (!Number.isSafeInteger(earned) || !Number.isSafeInteger(total) || total <= 0) return;
+  el.trophyCompletion.hidden = false;
+  const label = t('trophyCount', { earned, total });
+  el.trophyCompletionCount.textContent = label;
+  el.trophyCompletionProgress.value = earned / total * 100;
+  el.trophyCompletionProgress.setAttribute('aria-label', label);
+}
+
 function renderTrophyDialog({ animateGroups = false } = {}) {
   const game = state.selectedGame;
   if (!game) return;
@@ -1183,6 +1227,7 @@ function renderTrophyDialog({ animateGroups = false } = {}) {
   el.trophyCompletion.hidden = true;
   el.trophyControls.hidden = true;
   el.trophyDetailRetry.hidden = true;
+  el.trophyDetailStatus.classList.remove('is-loading');
   el.trophyGroups.replaceChildren();
   state.trophyObserver?.disconnect();
   state.trophyObserver = null;
@@ -1194,7 +1239,10 @@ function renderTrophyDialog({ animateGroups = false } = {}) {
     return;
   }
   if (!state.trophyDetails) {
+    const summary = state.trophySummaries.get(game.titleId);
+    if (summary?.status === 'available') showTrophyCompletion(summary.earned, summary.total);
     el.trophyDetailStatus.textContent = t('trophyDetailsLoading');
+    el.trophyDetailStatus.classList.add('is-loading');
     el.trophyDetailStatus.hidden = false;
     return;
   }
@@ -1207,13 +1255,9 @@ function renderTrophyDialog({ animateGroups = false } = {}) {
   }
 
   el.trophyDetailStatus.hidden = true;
-  el.trophyCompletion.hidden = false;
   el.trophyControls.hidden = false;
   const earnedCount = trophies.filter((trophy) => trophy.earned).length;
-  el.trophyCompletionCount.textContent = t('trophyCount', { earned: earnedCount, total: trophies.length });
-  el.trophyCompletionProgress.max = 100;
-  el.trophyCompletionProgress.value = trophies.length === 0 ? 0 : (earnedCount / trophies.length) * 100;
-  el.trophyCompletionProgress.setAttribute('aria-label', t('trophyCount', { earned: earnedCount, total: trophies.length }));
+  showTrophyCompletion(earnedCount, trophies.length);
 
   for (const button of el.trophyFilterButtons) {
     const selected = button.dataset.trophyFilter === state.trophyFilter;
@@ -1224,6 +1268,7 @@ function renderTrophyDialog({ animateGroups = false } = {}) {
   el.trophySpoilerToggle.textContent = t(state.revealHiddenTrophies ? 'hideHiddenTrophies' : 'revealHiddenTrophies');
 
   let visibleCount = 0;
+  const eagerTrophyCount = 8;
   for (const set of state.trophyDetails.sets) {
     for (const group of set.groups ?? []) {
       const filteredTrophies = (group.trophies ?? []).filter((trophy) => {
@@ -1232,7 +1277,6 @@ function renderTrophyDialog({ animateGroups = false } = {}) {
         return true;
       });
       if (filteredTrophies.length === 0) continue;
-      visibleCount += filteredTrophies.length;
 
       const section = document.createElement('section');
       section.className = 'trophy-group';
@@ -1259,7 +1303,8 @@ function renderTrophyDialog({ animateGroups = false } = {}) {
         itemHeading.className = 'trophy-item-heading';
         const identity = document.createElement('div');
         identity.className = 'trophy-identity';
-        identity.append(createTrophyArtwork(trophy, hiddenLocked));
+        identity.append(createTrophyArtwork(trophy, { hiddenLocked, eager: visibleCount < eagerTrophyCount }));
+        visibleCount += 1;
         const name = document.createElement('h4');
         name.className = 'trophy-name';
         name.textContent = hiddenLocked ? t('hiddenTrophyName') : trophy.name || t('trophies');
@@ -1336,35 +1381,86 @@ async function loadTrophyDetails({ retry = false } = {}) {
     renderTrophyDialog();
     return;
   }
+  state.trophyDetailRequest?.abort();
+  const request = new AbortController();
+  state.trophyDetailRequest = request;
+  const timeout = setTimeout(() => request.abort(), 16_000);
   state.trophyDetails = null;
   state.trophyDetailError = null;
   renderTrophyDialog();
 
   try {
     const retryQuery = retry ? '?retry=1' : '';
-    const details = await requestJson(`/api/games/${encodeURIComponent(game.titleId ?? '')}/trophies${retryQuery}`);
-    if (state.selectedGame !== game || !el.trophyDialog.open) return;
+    const details = await requestJson(`/api/games/${encodeURIComponent(game.titleId)}/trophies${retryQuery}`, { signal: request.signal });
+    if (state.trophyDetailRequest !== request || !el.trophyDialog.open) return;
+    state.trophyDetailCache.set(game.titleId, details);
     state.trophyDetails = details;
     renderTrophyDialog({ animateGroups: true });
   } catch (error) {
-    if (state.selectedGame !== game || !el.trophyDialog.open) return;
+    if (state.trophyDetailRequest !== request || !el.trophyDialog.open) return;
     state.trophyDetailError = error?.code === 'TROPHY_UNAVAILABLE'
       ? 'trophyNoDetails'
       : 'trophyDetailsError';
     renderTrophyDialog();
+  } finally {
+    clearTimeout(timeout);
+    if (state.trophyDetailRequest === request) state.trophyDetailRequest = null;
   }
 }
 
 function openTrophyDialog(game) {
   if (!game || !el.trophyDialog || state.busy) return;
   state.selectedGame = game;
-  state.trophyDetails = null;
+  state.trophyDetails = state.trophyDetailCache.get(game.titleId) ?? null;
   state.trophyDetailError = null;
   state.trophyFilter = 'all';
   state.revealHiddenTrophies = false;
   renderTrophyDialog();
   el.trophyDialog.showModal();
-  void loadTrophyDetails();
+  if (!state.trophyDetails) void loadTrophyDetails();
+}
+
+async function closeTrophyDialog() {
+  const dialog = el.trophyDialog;
+  if (!dialog.open || dialog.hasAttribute('data-closing')) return;
+
+  // Keep the dialog in the top layer through its exit on browsers without overlay transitions.
+  if (!globalThis.CSS?.supports?.('overlay', 'auto') && typeof dialog.getAnimations === 'function') {
+    dialog.setAttribute('data-closing', '');
+    await Promise.allSettled(dialog.getAnimations().map((animation) => animation.finished));
+    if (!dialog.hasAttribute('data-closing')) return;
+    dialog.removeAttribute('data-closing');
+  }
+  dialog.close();
+}
+
+function renderFeaturedGame(direction = '') {
+  const featured = state.featuredGames[state.featuredIndex];
+  el.featuredCarousel.hidden = !featured;
+  el.featuredControls.hidden = state.featuredGames.length < 2;
+  el.featuredGame.onclick = featured ? () => openTrophyDialog(featured) : null;
+  el.featuredArt.replaceChildren(...(featured ? [createCover(featured, { decorative: true, eager: true })] : []));
+  if (featured && direction) window.plaTimeMotion?.slideCover(el.featuredArt.firstElementChild, direction);
+  if (!featured) {
+    el.featuredStatus.textContent = '';
+    return;
+  }
+
+  el.featuredTitle.textContent = featured.title;
+  el.featuredTime.textContent = formatDuration(featured.durationSeconds);
+  const index = state.featuredIndex + 1;
+  const total = state.featuredGames.length;
+  const format = new Intl.NumberFormat(getLocale());
+  el.featuredIndex.textContent = `${format.format(index)} / ${format.format(total)}`;
+  el.featuredStatus.textContent = t('featuredPosition', { index, total, title: featured.title });
+  el.featuredGame.setAttribute('aria-label', t('viewTrophyDetails', { title: featured.title }));
+}
+
+function stepFeaturedGame(step) {
+  const count = state.featuredGames.length;
+  if (count < 2 || state.busy) return;
+  state.featuredIndex = (state.featuredIndex + step + count) % count;
+  renderFeaturedGame(step < 0 ? 'previous' : 'next');
 }
 
 function renderTopGames(games) {
@@ -1375,6 +1471,10 @@ function renderTopGames(games) {
     .sort((left, right) => right.durationSeconds - left.durationSeconds)
     .slice(0, 5);
   const maximum = ranked[0]?.durationSeconds ?? 0;
+  const previous = state.featuredGames[state.featuredIndex];
+  state.featuredGames = ranked;
+  state.featuredIndex = Math.max(0, ranked.indexOf(previous));
+  renderFeaturedGame();
 
   if (ranked.length === 0) {
     el.topGamesEmpty.hidden = false;
@@ -1415,7 +1515,8 @@ function renderTopGames(games) {
     fill.setAttribute('y', '0');
     fill.setAttribute('width', String(percent));
     fill.setAttribute('height', '8');
-    fill.setAttribute('rx', '4');
+    fill.setAttribute('rx', '0.4');
+    fill.setAttribute('ry', '4');
     graphic.append(fill);
     track.append(graphic);
 
@@ -1498,6 +1599,7 @@ function filterRows(announce = true) {
     : t('noResults');
 
   if (announce && state.connected) {
+    el.tableRegion.scrollTop = 0;
     setMessage(visible === state.games.length
       ? (visible === 1 ? 'showingOne' : 'showingMany')
       : 'showingSome', 'info', { visible, total: state.games.length });
@@ -1513,7 +1615,19 @@ function applySort(key, button) {
   }
 
   state.rows.sort((left, right) => compareGames(left.game, right.game, key, state.sortDirection));
-  for (const row of state.rows) el.gamesBody.append(row.element);
+  const reorder = () => {
+    el.tableRegion.scrollTop = 0;
+    for (const row of state.rows) {
+      if (typeof el.gamesBody.moveBefore === 'function') el.gamesBody.moveBefore(row.element, null);
+      else el.gamesBody.append(row.element);
+    }
+  };
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduceMotion && state.rows.length <= 60 && typeof el.tableRegion?.startViewTransition === 'function') {
+    el.tableRegion.startViewTransition(reorder);
+  } else {
+    reorder();
+  }
   updateSortHeaders();
   filterRows(false);
   button?.focus({ preventScroll: true });
@@ -1531,19 +1645,19 @@ function renderGames(games, lastUpdated, { resetSort = true, resetTrophies = tru
   state.games = Array.isArray(games) ? games : [];
   state.lastUpdated = lastUpdated;
   if (resetTrophies) {
+    state.trophyDetailCache.clear();
+    el.tableRegion.scrollTop = 0;
     state.trophySummaries = new Map();
     state.trophyLoading = state.connected && state.games.length > 0;
   }
   state.rows = state.games.map(createGameRow);
-  el.gamesBody.replaceChildren();
-  for (const row of state.rows) el.gamesBody.append(row.element);
 
   if (resetSort) {
     state.sortKey = 'durationSeconds';
     state.sortDirection = 'descending';
   }
   state.rows.sort((left, right) => compareGames(left.game, right.game, state.sortKey, state.sortDirection));
-  for (const row of state.rows) el.gamesBody.append(row.element);
+  el.gamesBody.replaceChildren(...state.rows.map((row) => row.element));
   updateSortHeaders();
   renderTrophyCells();
   renderSummary(state.games, lastUpdated);
@@ -1747,8 +1861,14 @@ async function initialize() {
   el.welcomeExit.addEventListener('click', handleExit);
   el.gameSearch.addEventListener('input', () => filterRows(true));
   el.platformFilter.addEventListener('change', () => filterRows(true));
+  el.featuredPrevious.addEventListener('click', () => stepFeaturedGame(-1));
+  el.featuredNext.addEventListener('click', () => stepFeaturedGame(1));
   el.trophyRetryButton.addEventListener('click', () => { void loadTrophySummaries({ retry: true }); });
-  el.trophyDialogClose.addEventListener('click', () => el.trophyDialog.close());
+  el.trophyDialogClose.addEventListener('click', () => { void closeTrophyDialog(); });
+  el.trophyDialog.addEventListener('cancel', (event) => {
+    event.preventDefault();
+    void closeTrophyDialog();
+  });
   el.trophyDetailRetry.addEventListener('click', () => { void loadTrophyDetails({ retry: true }); });
   el.trophyDialog.querySelector('.trophy-filters').addEventListener('click', handleTrophyFilter);
   el.trophySpoilerToggle.addEventListener('click', () => {
@@ -1756,6 +1876,9 @@ async function initialize() {
     renderTrophyDialog();
   });
   el.trophyDialog.addEventListener('close', () => {
+    el.trophyDialog.removeAttribute('data-closing');
+    state.trophyDetailRequest?.abort();
+    state.trophyDetailRequest = null;
     state.trophyObserver?.disconnect();
     state.trophyObserver = null;
     state.selectedGame = null;

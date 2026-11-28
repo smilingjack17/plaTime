@@ -7,12 +7,22 @@ import { createPsnService } from './psn-service.mjs';
 
 const maxBodyBytes = 16 * 1024;
 const sonyImageHosts = new Set(['image.api.playstation.com', 'psnobj.prod.dl.playstation.net']);
+const legacyTrophyImageHost = 'trophy01.np.community.playstation.net';
 const staticFiles = new Map([
   ['/', ['index.html', 'text/html; charset=utf-8']],
   ['/index.html', ['index.html', 'text/html; charset=utf-8']],
   ['/theme-init.js', ['theme-init.js', 'text/javascript; charset=utf-8']],
   ['/styles.css', ['styles.css', 'text/css; charset=utf-8']],
   ['/app.js', ['app.js', 'text/javascript; charset=utf-8']],
+  ['/favicon.svg', ['favicon.svg', 'image/svg+xml']],
+  ['/motion.js', ['motion.js', 'text/javascript; charset=utf-8']],
+  ['/vendor/gsap.min.js', ['vendor/gsap.min.js', 'text/javascript; charset=utf-8']],
+  ['/media/welcome-640.webp', ['media/welcome-640.webp', 'image/webp']],
+  ['/media/welcome-1120.webp', ['media/welcome-1120.webp', 'image/webp']],
+  ['/media/pixel-platinum.gif', ['media/pixel-platinum.gif', 'image/gif']],
+  ['/media/pixel-platinum.png', ['media/pixel-platinum.png', 'image/png']],
+  ['/fonts/bricolage-grotesque-latin.woff2', ['fonts/bricolage-grotesque-latin.woff2', 'font/woff2']],
+  ['/fonts/bricolage-grotesque-latin-ext.woff2', ['fonts/bricolage-grotesque-latin-ext.woff2', 'font/woff2']],
   ['/fonts/space-grotesk-latin.woff2', ['fonts/space-grotesk-latin.woff2', 'font/woff2']],
   ['/fonts/space-grotesk-latin-ext.woff2', ['fonts/space-grotesk-latin-ext.woff2', 'font/woff2']],
 ]);
@@ -59,7 +69,7 @@ function setSecurityHeaders(response) {
     "style-src 'self'",
     "font-src 'self'",
     "connect-src 'self'",
-    "img-src 'self' https://image.api.playstation.com https://psnobj.prod.dl.playstation.net",
+    `img-src 'self' https://image.api.playstation.com https://psnobj.prod.dl.playstation.net https://${legacyTrophyImageHost}/trophy/np/`,
   ].join('; '));
   response.setHeader('X-Content-Type-Options', 'nosniff');
   response.setHeader('X-Frame-Options', 'DENY');
@@ -115,10 +125,15 @@ function safeTrophyIconUrl(value) {
   if (typeof value !== 'string' || value.length > 2048) return null;
   try {
     const url = new URL(value);
-    if (url.protocol !== 'https:' || url.username || url.password || url.port || !sonyImageHosts.has(url.hostname)) {
-      return null;
+    if (url.username || url.password || url.port) return null;
+    if (url.protocol === 'https:' && sonyImageHosts.has(url.hostname)) return url.href;
+    // Older trophy feeds use HTTP URLs for artwork that is also served over HTTPS.
+    if (url.hostname === legacyTrophyImageHost && /^\/trophy\/np\/.*\.(?:png|jpe?g|webp)$/i.test(url.pathname)
+        && (url.protocol === 'http:' || url.protocol === 'https:')) {
+      url.protocol = 'https:';
+      return url.href;
     }
-    return url.href;
+    return null;
   } catch {
     return null;
   }

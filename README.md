@@ -10,8 +10,6 @@ plaTime (PlayStation Playtime) brings Sony-reported game time and trophy progres
 
 The dashboard includes a five-game artwork spotlight with arrow controls and a library that scrolls inside a frame with sticky column headings. The interface follows the system motion preference.
 
-If plaTime makes your library easier to explore, consider giving this repository a ⭐.
-
 ## Features
 
 - See the PlayStation games and playtime returned for your account.
@@ -25,16 +23,14 @@ If plaTime makes your library easier to explore, consider giving this repository
 
 ## Screenshots
 
-The dashboard and trophy details below use demo data.
-
-![Play history dashboard showing total playtime, the featured game carousel, and the searchable game library](docs/screenshots/dashboard.png)
+<img width="1352" height="1206" alt="image" src="https://github.com/user-attachments/assets/681083c3-1252-497d-b5c1-80c7b92c7396" />
 
 <details>
 <summary>Welcome screen and trophy details</summary>
 
-![Welcome screen with controller artwork and guided connection form](docs/screenshots/welcome.png)
+![Welcome screen with controller artwork and guided connection form](<img width="1352" height="1570" alt="image" src="https://github.com/user-attachments/assets/034ef7f2-4b86-4b4b-a1a8-bbecf4043216" />)
 
-![Game trophy details showing progress, filters, and individual trophy artwork](docs/screenshots/trophies.png)
+![Game trophy details showing progress, filters, and individual trophy artwork](<img width="1364" height="597" alt="image" src="https://github.com/user-attachments/assets/f7e05d55-eada-4596-a9a4-e17b8e0396c9" />)
 
 </details>
 

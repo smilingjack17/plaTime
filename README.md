@@ -28,9 +28,9 @@ The dashboard includes a five-game artwork spotlight with arrow controls and a l
 <details>
 <summary>Welcome screen and trophy details</summary>
 
-![Welcome screen with controller artwork and guided connection form](<img width="1352" height="1570" alt="image" src="https://github.com/user-attachments/assets/034ef7f2-4b86-4b4b-a1a8-bbecf4043216" />)
+<img width="1352" height="1570" alt="image" src="https://github.com/user-attachments/assets/bc9ca93d-4a2e-4920-9b55-311728bbc0a2" />
 
-![Game trophy details showing progress, filters, and individual trophy artwork](<img width="1364" height="597" alt="image" src="https://github.com/user-attachments/assets/f7e05d55-eada-4596-a9a4-e17b8e0396c9" />)
+<img width="1364" height="597" alt="image" src="https://github.com/user-attachments/assets/2028bc96-52bb-44ac-8bad-10c4f6399379" />
 
 </details>
 
